@@ -188,7 +188,7 @@ function Album({ onOpen, claim }: { onOpen(id: string): void; claim(key: string)
   const owned = useMemo(() => new Set(cards.map((c) => c.variantId)), [cards]);
   const done = CHARACTERS.filter((c) => c.variants.every((v) => owned.has(v.id))).length;
   return (
-    <div style={{ display: 'grid', gap: 16 }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 16 }}>
       <p className="sub">Complète toutes les versions d’un personnage pour gagner un bonus. {done}/{CHARACTERS.length} personnages complets.</p>
       {CHARACTERS.map((ch) => {
         const st = rewardState('album:' + ch.id, profile, profile.progress, cards);

@@ -688,3 +688,9 @@ body.reduce .aurora, body.reduce .grain { display: none; }
 .grid-item { contain: layout paint; }
 .grid-item { animation: item-in .35s var(--ease) both; }
 @keyframes item-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* ── Album : tout tient dans l'écran (grille, pas de défilement horizontal) ── */
+.album-page { min-width: 0; overflow: hidden; }
+.album-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(22vw, 96px), 1fr)); gap: 8px; overflow: visible; }
+.album-slot { width: auto; min-width: 0; }
+.wrap > div[style*="grid"] > .album-page { min-width: 0; }
