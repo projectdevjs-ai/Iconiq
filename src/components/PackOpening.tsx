@@ -8,6 +8,7 @@ import { useGame } from '../store/game';
 import { BoosterPack } from './BoosterPack';
 import { Card, CardBack } from './Card';
 import { Particles, type ParticlesHandle } from './Particles';
+import { RevealFX, type RevealFXHandle } from './RevealFX';
 
 type Phase = 'tear' | 'wait' | 'reveal' | 'summary';
 
@@ -20,6 +21,8 @@ export function PackOpening() {
   const begin = useGame((s) => s.beginOpening);
   const profile = useGame((s) => s.profile);
   const particles = useRef<ParticlesHandle>(null);
+  const fx = useRef<RevealFXHandle>(null);
+  const fxFront = useRef<RevealFXHandle>(null);
   const [phase, setPhase] = useState<Phase>('tear');
   const [torn, setTorn] = useState(false);
   const [idx, setIdx] = useState(0);
@@ -57,6 +60,7 @@ export function PackOpening() {
   useEffect(() => {
     if (phase !== 'reveal' || flipped) return;
     if (rank >= 3) sfx.charge(rank);
+    if (rank >= 5 && curRarity) fx.current?.play('charge', curRarity.color, curRarity.glow);
     if (rank < 5) return;
     sfx.heartbeat();
     const t = setInterval(() => sfx.heartbeat(), rank >= 6 ? 750 : 1000);
@@ -69,9 +73,15 @@ export function PackOpening() {
     if (!cur || flipped) return;
     setFlipped(true);
     sfx.flip();
+    fx.current?.stop('charge');
     setTimeout(() => {
       sfx.reveal(rank);
       const c = curRarity!;
+      const col = c.color, gl = c.rank >= 6 ? '#b28cff' : c.glow;
+      if (rank === 3) fxFront.current?.play('slash', col, gl);
+      if (rank === 4) { fx.current?.play('pillar', col, gl); fxFront.current?.play('slash', col, gl); }
+      if (rank === 5) { fx.current?.play('portal', col, gl); fx.current?.play('pillar', col, gl); }
+      if (rank >= 6) { fx.current?.play('impact', '#ff3d9a', gl); fx.current?.play('portal', '#b28cff', '#ffffff'); setTimeout(() => fx.current?.play('pillar', '#ffffff', '#ffe08a'), 400); }
       const cx = innerWidth / 2, cy = innerHeight * 0.45;
       particles.current?.burst(cx, cy, [c.color, c.glow, '#fff'], 30 + rank * 30, 6 + rank * 2);
       if (rank >= 4) { setFlash((f) => f + 1); setShakeKey((k) => k + 1); particles.current?.confetti([c.color, c.glow, '#fff', '#22e1ff', '#ff3d9a'], 60 + rank * 30); }
@@ -110,6 +120,8 @@ export function PackOpening() {
     <motion.div className={`opening ${blackout ? 'blackout' : ''}`} style={{ '--glow': glow } as any} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
       <div className="opening-bg" />
       <div className={`rays ${phase === 'reveal' && flipped && rank >= 2 ? 'on' : ''}`} />
+      <RevealFX ref={fx} />
+      <RevealFX ref={fxFront} front />
       <Particles ref={particles} />
 
       <div className="opening-top">
