@@ -641,3 +641,30 @@ body.reduce .aurora, body.reduce .grain { display: none; }
 
 .reveal-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1; }
 .reveal-fx.front { z-index: 4; }
+
+/* ── Aura derrière la carte révélée ─────────────── */
+.stage.aura::before {
+  content: ''; position: absolute; inset: -22%; z-index: -2; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--glow), transparent 25%, var(--glow) 50%, transparent 75%, var(--glow));
+  filter: blur(28px); opacity: .55; animation: aura-spin 4s linear infinite;
+}
+.stage.aura.r0::before { opacity: .25; } .stage.aura.r1::before { opacity: .35; }
+.stage.aura.r4::before, .stage.aura.r5::before { opacity: .85; inset: -35%; animation-duration: 2.5s; }
+.stage.aura.r6::before { opacity: 1; inset: -45%; animation-duration: 1.6s;
+  background: conic-gradient(from 0deg, #ff0080, #ff8c00, #ffe600, #00ff88, #00cfff, #7a00ff, #ff0080); }
+@keyframes aura-spin { to { transform: rotate(360deg); } }
+
+/* ── Écran de mise à jour (bloquant jusqu'au OK) ── */
+.update-screen { position: fixed; inset: 0; z-index: 180; display: grid; place-items: center; padding: calc(var(--safe-top) + 16px) 16px calc(var(--safe-bottom) + 16px);
+  background: radial-gradient(circle at 50% 35%, rgba(255,107,214,.35), transparent 60%), rgba(4,3,10,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); overflow-y: auto; }
+.update-rays { position: fixed; left: 50%; top: 35%; width: 220vmax; height: 220vmax; transform: translate(-50%, -50%); pointer-events: none;
+  background: repeating-conic-gradient(from 0deg, rgba(255,204,77,.16) 0deg 5deg, transparent 5deg 18deg); mask-image: radial-gradient(circle, #000, transparent 45%); animation: rays-spin 18s linear infinite; }
+.update-card { position: relative; width: min(440px, 100%); display: grid; gap: 14px; padding: 24px 18px 18px; border-radius: 26px;
+  background: linear-gradient(160deg, rgba(48,34,84,.97), rgba(14,11,24,.98)); border: 1.5px solid rgba(255,204,77,.55);
+  box-shadow: 0 30px 90px rgba(0,0,0,.7), 0 0 80px rgba(255,107,214,.35), inset 0 1px 0 rgba(255,255,255,.12); }
+.update-badge { justify-self: center; font-family: var(--font-display); font-size: 12px; font-weight: 800; letter-spacing: .14em; padding: 6px 14px; border-radius: 99px; color: #1a0d00;
+  background: linear-gradient(135deg, #ffe08a, #ff9e2c); box-shadow: 0 0 24px rgba(255,180,60,.6); }
+.update-list { display: grid; gap: 10px; }
+.update-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--stroke); font-size: 14px; line-height: 1.4; }
+.update-ico { font-size: 22px; line-height: 1; flex: none; }
+.update-ok { height: 56px; font-size: 17px; }

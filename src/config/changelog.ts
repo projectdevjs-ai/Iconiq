@@ -1,13 +1,14 @@
-/** Notes de mise à jour : la fenêtre « Nouveautés » s'affiche une fois par version. */
-export const APP_VERSION = '1.4';
-export const CHANGELOG: { version: string; title: string; items: string[] }[] = [
+/** Notes de mise à jour : l'écran « Mise à jour » s'affiche une fois par version, jusqu'à ce que le joueur appuie sur OK. */
+export const APP_VERSION = '1.5';
+export const CHANGELOG: { version: string; title: string; items: { icon: string; text: string }[] }[] = [
   {
-    version: '1.4',
-    title: 'Les Voyageuses Anglaises débarquent ✈️',
+    version: '1.5',
+    title: 'Les Voyageuses Anglaises débarquent',
     items: [
-      '5 nouvelles cartes : Nikita Smith, Miss Drafts, New Caroline, Caroline Léopard (Gold) et Lillie',
-      'Nouveau Pack Voyageuse Anglaise : 5 cartes Ultra Rares, jusqu’au 31 décembre',
-      'Notifications sur ton téléphone : booster prêt, amis, échanges et nouveautés',
+      { icon: '✈️', text: '5 nouvelles cartes : Nikita Smith, Miss Drafts, New Caroline, Caroline Léopard (Gold) et Lillie' },
+      { icon: '🎴', text: 'Nouveau Pack Voyageuse Anglaise : 5 cartes Ultra Rares, jusqu’au 31 décembre' },
+      { icon: '💥', text: 'Révélations de folie : éclats, coups de lame, colonnes de lumière, portails et impacts manga selon la rareté' },
+      { icon: '🔔', text: 'Notifications sur ton téléphone : booster prêt, amis, échanges et nouveautés' },
     ],
   },
 ];

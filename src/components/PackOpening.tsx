@@ -60,7 +60,7 @@ export function PackOpening() {
   useEffect(() => {
     if (phase !== 'reveal' || flipped) return;
     if (rank >= 3) sfx.charge(rank);
-    if (rank >= 5 && curRarity) fx.current?.play('charge', curRarity.color, curRarity.glow);
+    if (rank >= 3 && curRarity) fx.current?.play('charge', curRarity.color, curRarity.glow);
     if (rank < 5) return;
     sfx.heartbeat();
     const t = setInterval(() => sfx.heartbeat(), rank >= 6 ? 750 : 1000);
@@ -78,9 +78,11 @@ export function PackOpening() {
       sfx.reveal(rank);
       const c = curRarity!;
       const col = c.color, gl = c.rank >= 6 ? '#b28cff' : c.glow;
-      if (rank === 3) fxFront.current?.play('slash', col, gl);
-      if (rank === 4) { fx.current?.play('pillar', col, gl); fxFront.current?.play('slash', col, gl); }
-      if (rank === 5) { fx.current?.play('portal', col, gl); fx.current?.play('pillar', col, gl); }
+      fxFront.current?.play('ring', col, gl); // chaque carte a son éclat
+      if (rank === 2) fxFront.current?.play('slash', col, gl);
+      if (rank === 3) { fxFront.current?.play('slash', col, gl); fx.current?.play('pillar', col, gl); }
+      if (rank === 4) { fx.current?.play('pillar', col, gl); fx.current?.play('portal', col, gl); fxFront.current?.play('slash', col, gl); }
+      if (rank === 5) { fx.current?.play('portal', col, gl); fx.current?.play('pillar', col, gl); fx.current?.play('impact', col, gl); }
       if (rank >= 6) { fx.current?.play('impact', '#ff3d9a', gl); fx.current?.play('portal', '#b28cff', '#ffffff'); setTimeout(() => fx.current?.play('pillar', '#ffffff', '#ffe08a'), 400); }
       const cx = innerWidth / 2, cy = innerHeight * 0.45;
       particles.current?.burst(cx, cy, [c.color, c.glow, '#fff'], 30 + rank * 30, 6 + rank * 2);
@@ -153,7 +155,7 @@ export function PackOpening() {
                 </motion.div>
               )}
             </AnimatePresence>
-            <div className="stage" style={{ '--ar': cardRatio(VARIANT_BY_ID[cur.variantId]) } as any}>
+            <div className={`stage ${flipped ? `aura r${rank}` : ''}`} style={{ '--ar': cardRatio(VARIANT_BY_ID[cur.variantId]) } as any}>
               {/* pile restante */}
               {cards.slice(idx + 1).map((_, i) => (
                 <div key={i} style={{ position: 'absolute', inset: 0, transform: `translate(${(i + 1) * 4}px, ${(i + 1) * 6}px) rotate(${(i + 1) * 1.5}deg)`, zIndex: -i - 1, opacity: 0.7 - i * 0.12 }}>

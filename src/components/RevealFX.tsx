@@ -8,7 +8,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
  *  - impact : impact manga — traits de vitesse, onde de choc, lettrage « BOOM ! » (Secrète)
  *  - charge : tourbillon d'énergie avant une grosse révélation (en boucle jusqu'à stop)
  */
-export type FxKind = 'slash' | 'pillar' | 'portal' | 'impact' | 'charge';
+export type FxKind = 'slash' | 'pillar' | 'portal' | 'impact' | 'charge' | 'ring';
 
 export interface RevealFXHandle {
   play(kind: FxKind, color: string, glow?: string): void;
@@ -18,7 +18,7 @@ export interface RevealFXHandle {
 interface Fx { kind: FxKind; t0: number; dur: number; color: string; glow: string; seed: number; loop?: boolean; parts?: P[] }
 interface P { a: number; r: number; v: number; s: number; life: number; z: number }
 
-const DUR: Record<FxKind, number> = { slash: 0.9, pillar: 2.6, portal: 3.2, impact: 2.2, charge: 1e9 };
+const DUR: Record<FxKind, number> = { slash: 1.1, pillar: 3.6, portal: 4.2, impact: 2.6, charge: 1e9, ring: 1.3 };
 const WORDS = ['BOOM !', 'PAF !', 'WOW !', 'BAM !'];
 
 function rgba(hex: string, a: number) {
@@ -60,6 +60,7 @@ export const RevealFX = forwardRef<RevealFXHandle, { front?: boolean }>(function
       if (f.kind === 'pillar') drawPillar(g, W, H, cx, cy, t, k, f);
       if (f.kind === 'portal') drawPortal(g, cx, cy, t, k, f, Math.min(W, H));
       if (f.kind === 'charge') drawCharge(g, cx, cy, t, f, Math.min(W, H));
+      if (f.kind === 'ring') drawRing(g, W, H, cx, cy, t, k, f);
       g.restore();
       if (f.kind === 'impact') drawImpact(g, W, H, cx, cy, t, k, f);
     }
@@ -121,12 +122,12 @@ function drawSlash(g: CanvasRenderingContext2D, W: number, H: number, cx: number
 /* ── Colonne de lumière ─────────────────────────────── */
 function drawPillar(g: CanvasRenderingContext2D, W: number, H: number, cx: number, cy: number, t: number, k: number, f: Fx) {
   const grow = ease(Math.min(1, k * 3)), fade = 1 - Math.max(0, (k - 0.55) / 0.45);
-  const w = Math.min(W, 520) * 0.34 * grow;
+  const w = Math.min(W, 560) * 0.48 * grow;
   const grd = g.createLinearGradient(cx - w, 0, cx + w, 0);
   grd.addColorStop(0, rgba(f.color, 0));
-  grd.addColorStop(0.35, rgba(f.color, 0.35 * fade));
-  grd.addColorStop(0.5, rgba('#ffffff', 0.55 * fade));
-  grd.addColorStop(0.65, rgba(f.color, 0.35 * fade));
+  grd.addColorStop(0.3, rgba(f.color, 0.55 * fade));
+  grd.addColorStop(0.5, rgba('#ffffff', 0.85 * fade));
+  grd.addColorStop(0.7, rgba(f.color, 0.55 * fade));
   grd.addColorStop(1, rgba(f.color, 0));
   g.fillStyle = grd;
   g.fillRect(cx - w, 0, w * 2, H);
@@ -150,7 +151,7 @@ function drawPillar(g: CanvasRenderingContext2D, W: number, H: number, cx: numbe
 /* ── Portail / vortex ───────────────────────────────── */
 function drawPortal(g: CanvasRenderingContext2D, cx: number, cy: number, t: number, k: number, f: Fx, M: number) {
   const open = ease(Math.min(1, k * 2.5)), fade = 1 - Math.max(0, (k - 0.6) / 0.4);
-  const R = M * 0.46 * open;
+  const R = M * 0.62 * open;
   // halo
   const rg = g.createRadialGradient(cx, cy, R * 0.15, cx, cy, R * 1.1);
   rg.addColorStop(0, rgba('#ffffff', 0.25 * fade)); rg.addColorStop(0.45, rgba(f.color, 0.3 * fade)); rg.addColorStop(1, rgba(f.color, 0));
@@ -163,8 +164,8 @@ function drawPortal(g: CanvasRenderingContext2D, cx: number, cy: number, t: numb
       const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r * 0.82;
       i ? g.lineTo(x, y) : g.moveTo(x, y);
     }
-    g.strokeStyle = rgba(arm % 2 ? f.glow : f.color, 0.55 * fade);
-    g.lineWidth = 3; g.shadowColor = f.color; g.shadowBlur = 18; g.stroke();
+    g.strokeStyle = rgba(arm % 2 ? f.glow : f.color, 0.85 * fade);
+    g.lineWidth = 5; g.shadowColor = f.color; g.shadowBlur = 18; g.stroke();
   }
   // éclairs sur le bord
   g.shadowBlur = 24;
@@ -253,6 +254,24 @@ function drawImpact(g: CanvasRenderingContext2D, W: number, H: number, cx: numbe
     g.restore();
   }
   void bell;
+}
+
+/* ── Anneau d'éclat (toutes les cartes) ───────────── */
+function drawRing(g: CanvasRenderingContext2D, W: number, H: number, cx: number, cy: number, t: number, k: number, f: Fx) {
+  const M = Math.max(W, H);
+  for (let i = 0; i < 3; i++) {
+    const kk = ease(Math.min(1, Math.max(0, t - i * 0.1) / 0.9));
+    g.beginPath(); g.arc(cx, cy, 60 + kk * M * 0.55, 0, Math.PI * 2);
+    g.strokeStyle = rgba(i === 1 ? '#ffffff' : f.color, (1 - kk) * 0.95);
+    g.lineWidth = 14 * (1 - kk) + 2; g.shadowColor = f.color; g.shadowBlur = 25; g.stroke();
+  }
+  // rayons courts
+  const fade = 1 - k;
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2 + f.seed * 6, r0 = 120 + ease(k) * 140, r1 = r0 + 60 * fade;
+    g.beginPath(); g.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0); g.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+    g.strokeStyle = rgba(i % 2 ? f.glow : '#ffffff', fade * 0.9); g.lineWidth = 3; g.stroke();
+  }
 }
 
 function star(g: CanvasRenderingContext2D, x: number, y: number, r: number, rot: number) {
