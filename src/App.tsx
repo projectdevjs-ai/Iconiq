@@ -1,6 +1,7 @@
 import { AnimatePresence } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Intro, Splash, introSeen } from './components/Intro';
+import { WhatsNew } from './components/WhatsNew';
 import { resumeMusicIfWanted } from './lib/music';
 import { inviteOnly } from './lib/invite';
 import { PackOpening } from './components/PackOpening';
@@ -151,6 +152,7 @@ export default function App() {
           </main>
           <Dock />
           <AnimatePresence>{opening && <PackOpening key="opening" />}</AnimatePresence>
+          {!intro && <WhatsNew />}
         </>
       )}
       <AnimatePresence>{intro && <Intro key="intro" onDone={() => setIntro(false)} />}</AnimatePresence>

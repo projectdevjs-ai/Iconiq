@@ -205,6 +205,39 @@ export const CHARACTERS: Character[] = [
       { id: 'mouchoir', rarity: 'epique', title: 'Carte Objet · Tradition', image: 'cards/mouchoir.webp', fullCard: true, ratio: 3 / 4 },
     ],
   },
+  {
+    id: 'nikita',
+    name: 'Nikita Smith',
+    bio: 'Voyageuse anglaise. Elle transforme l’aire d’accueil en hôtel cinq étoiles.',
+    variants: [
+      { id: 'nikita', rarity: 'legendaire', title: 'Pack Voyageuse Anglaise · Ultra Rare', image: 'cards/nikita.webp', fullCard: true, ratio: 3 / 4 },
+    ],
+  },
+  {
+    id: 'miss-drafts',
+    name: 'Miss Drafts',
+    bio: 'Voyageuse anglaise. Elle sert le thé à tout le terrain, même aux chiens.',
+    variants: [
+      { id: 'miss-drafts', rarity: 'legendaire', title: 'Pack Voyageuse Anglaise · Ultra Rare', image: 'cards/miss-drafts.webp', fullCard: true, ratio: 3 / 4 },
+    ],
+  },
+  {
+    id: 'caroline',
+    name: 'Caroline',
+    bio: 'Voyageuse anglaise. Pâtes magiques, chiffon miracle et griffes de léopard.',
+    variants: [
+      { id: 'caroline-new', rarity: 'legendaire', title: 'New Caroline · Ultra Rare', image: 'cards/caroline-new.webp', fullCard: true, ratio: 3 / 4 },
+      { id: 'caroline-leopard', rarity: 'mythique', title: 'Caroline Léopard · Gold', image: 'cards/caroline-leopard.webp', fullCard: true, ratio: 3 / 4 },
+    ],
+  },
+  {
+    id: 'lillie',
+    name: 'Lillie',
+    bio: 'Pack Modèle… Seigneur ! Infirmière de garde, de caravane en caravane.',
+    variants: [
+      { id: 'lillie-infirmiere', rarity: 'epique', title: 'Infirmière de garde · Full Art', image: 'cards/lillie-infirmiere.webp', fullCard: true, ratio: 3 / 4 },
+    ],
+  },
 ];
 
 export interface FlatVariant extends Variant {

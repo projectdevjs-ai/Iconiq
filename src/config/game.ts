@@ -111,6 +111,18 @@ export const PACKS: PackType[] = [
     endsAt: '2026-12-14T23:00:00Z',
     badge: 'ÉVÉNEMENT',
   },
+  {
+    id: 'voyageuse',
+    name: 'Pack Voyageuse Anglaise',
+    description: 'Événement · 5 cartes Ultra Rares : Nikita, Miss Drafts, Caroline',
+    costCredits: 2500,
+    costGems: 200,
+    lastSlotMin: 'legendaire',
+    accent: '#ff6bd6',
+    characters: ['nikita', 'miss-drafts', 'caroline'],
+    endsAt: '2026-12-31T23:00:00Z',
+    badge: 'NOUVEAU',
+  },
 ];
 
 /** Packs ouvrables en une fois (multi-ouverture). */

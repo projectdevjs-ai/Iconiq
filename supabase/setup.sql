@@ -1281,6 +1281,8 @@ insert into pack_types(id, name, cost_credits, cost_gems, last_slot_min, active,
 on conflict (id) do update set name = excluded.name, cost_credits = excluded.cost_credits, cost_gems = excluded.cost_gems, last_slot_min = excluded.last_slot_min, active = true, character_ids = excluded.character_ids, ends_at = excluded.ends_at;
 insert into pack_types(id, name, cost_credits, cost_gems, last_slot_min, active, character_ids, ends_at) values ('lopez', 'Pack Famille Lopez', 400, 40, 'rare', true, array['david-lopez','joe-lopez']::text[], '2026-12-14T23:00:00Z')
 on conflict (id) do update set name = excluded.name, cost_credits = excluded.cost_credits, cost_gems = excluded.cost_gems, last_slot_min = excluded.last_slot_min, active = true, character_ids = excluded.character_ids, ends_at = excluded.ends_at;
+insert into pack_types(id, name, cost_credits, cost_gems, last_slot_min, active, character_ids, ends_at) values ('voyageuse', 'Pack Voyageuse Anglaise', 2500, 200, 'legendaire', true, array['nikita','miss-drafts','caroline']::text[], '2026-12-31T23:00:00Z')
+on conflict (id) do update set name = excluded.name, cost_credits = excluded.cost_credits, cost_gems = excluded.cost_gems, last_slot_min = excluded.last_slot_min, active = true, character_ids = excluded.character_ids, ends_at = excluded.ends_at;
 delete from quests; delete from achievements; delete from wheel_prizes;
 insert into quests values ('daily', 'daily', 1, 0, 50);
 insert into quests values ('open3', 'packs', 3, 200, 0);
@@ -1430,5 +1432,19 @@ insert into card_variants values ('comi-village', 'comi', 'rare', 'Comi du Villa
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
 insert into characters values ('mouchoir', 'Le Mouchoir', 'Carte Objet · Tradition. Impossible de tricher avec la tradition.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
 insert into card_variants values ('mouchoir', 'mouchoir', 'epique', 'Carte Objet · Tradition', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into characters values ('nikita', 'Nikita Smith', 'Voyageuse anglaise. Elle transforme l’aire d’accueil en hôtel cinq étoiles.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
+insert into card_variants values ('nikita', 'nikita', 'legendaire', 'Pack Voyageuse Anglaise · Ultra Rare', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into characters values ('miss-drafts', 'Miss Drafts', 'Voyageuse anglaise. Elle sert le thé à tout le terrain, même aux chiens.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
+insert into card_variants values ('miss-drafts', 'miss-drafts', 'legendaire', 'Pack Voyageuse Anglaise · Ultra Rare', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into characters values ('caroline', 'Caroline', 'Voyageuse anglaise. Pâtes magiques, chiffon miracle et griffes de léopard.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
+insert into card_variants values ('caroline-new', 'caroline', 'legendaire', 'New Caroline · Ultra Rare', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into card_variants values ('caroline-leopard', 'caroline', 'mythique', 'Caroline Léopard · Gold', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into characters values ('lillie', 'Lillie', 'Pack Modèle… Seigneur ! Infirmière de garde, de caravane en caravane.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
+insert into card_variants values ('lillie-infirmiere', 'lillie', 'epique', 'Infirmière de garde · Full Art', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
 commit;

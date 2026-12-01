@@ -9,6 +9,8 @@ import { WheelSheet } from '../components/Wheel';
 import { useOnline } from '../components/OnlineOnly';
 import { QUESTS, dayKey, questKey, rewardState, rewardText } from '../engine/rewards';
 import type { FeedItem } from '../engine/types';
+import { pushAsked } from '../components/WhatsNew';
+import { enablePush } from '../lib/push';
 import { Card } from '../components/Card';
 import { sfx } from '../lib/fx';
 import { useTilt } from '../lib/tilt';
@@ -46,6 +48,7 @@ export function Home() {
   const begin = useGame((s) => s.beginOpening);
   const go = useGame((s) => s.go);
   const busy = useGame((s) => s.busy);
+  const toast = useGame((s) => s.toast);
   const now = useNow();
   const daily = dailyStatus(profile.lastDailyAt, now);
   const packRef = useRef<HTMLDivElement>(null);
@@ -121,6 +124,14 @@ export function Home() {
           <div style={{ fontSize: 12, marginTop: 6 }}>dans <b>{PITY.legendaryEvery - profile.pityLegend}</b> pack(s)</div>
         </div>
       </div>
+
+      {api && !pushAsked() && (
+        <button className="glass notif-banner" onClick={async () => { toast(await enablePush()); }}>
+          <span style={{ fontSize: 26 }}>🔔</span>
+          <span style={{ flex: 1, textAlign: 'left' }}><b>Active les notifications</b><span className="sub" style={{ display: 'block', fontSize: 12 }}>Booster prêt, demandes d’amis, échanges et nouvelles cartes</span></span>
+          <span className="sub">›</span>
+        </button>
+      )}
 
       {/* Quêtes + roue */}
       <h2 className="h2">🎯 Défis du jour</h2>
