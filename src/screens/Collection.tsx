@@ -195,7 +195,7 @@ function Album({ onOpen, claim }: { onOpen(id: string): void; claim(key: string)
             <div className="row" style={{ justifyContent: 'space-between' }}>
               <div style={{ minWidth: 0 }}>
                 <div style={{ fontFamily: 'var(--font-display)', fontWeight: 800 }}>{ch.name}</div>
-                <div className="sub num" style={{ fontSize: 12 }}>{st.value}/{st.goal} versions</div>
+                <div className="sub num" style={{ fontSize: 12 }}>{st.value}/{st.goal} cartes</div>
               </div>
               {st.claimed ? <span className="pill" style={{ color: 'var(--ok)' }}>✓ Complété</span>
                 : <button className={`btn sm ${st.done ? 'gold' : 'ghost'}`} disabled={!st.done} onClick={() => claim('album:' + ch.id)}>🎁 {rewardText(st.reward)}</button>}

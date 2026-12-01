@@ -11,6 +11,8 @@ import type { RarityId } from '../config/game';
 
 export interface Variant {
   id: string; // unique, stable — ne jamais renommer une fois en ligne
+  /** nom de la personne quand le deck en regroupe plusieurs */
+  who?: string;
   rarity: RarityId;
   title: string; // nom de la version (ex: « Édition Nuit Blanche »)
   image?: string;
@@ -21,6 +23,7 @@ export interface Variant {
   flavor?: string;
 }
 
+/** Un « deck » : une série de cartes (une personne ou un groupe). */
 export interface Character {
   id: string;
   name: string;
@@ -29,7 +32,6 @@ export interface Character {
 }
 
 export const CHARACTERS: Character[] = [
-  // ── Vrais personnages ──────────────────────────────
   {
     id: 'toti',
     name: 'Toti Pro',
@@ -51,25 +53,18 @@ export const CHARACTERS: Character[] = [
     ],
   },
   {
-    id: 'david-lopez',
-    name: 'David Lopez',
-    bio: 'Gitan très très énervé. Constamment, tout le temps. Ne le cherchez jamais.',
+    id: 'famille-lopez',
+    name: 'Famille Lopez',
+    bio: 'Le clan Lopez au complet : David le très énervé, Joe le chef de clan. Ils promettent de venir seuls, toute la famille surgit des buissons.',
     variants: [
-      { id: 'david-lopez-fureur', rarity: 'commune', title: 'Gitan très très énervé', image: 'cards/david-lopez.webp', fullCard: true },
-      { id: 'david-bodybuilde', rarity: 'peu_commune', title: 'Gitan bodybuildé', image: 'cards/david-bodybuilde.webp', fullCard: true, ratio: 3 / 4 },
-      { id: 'david-repenti', rarity: 'rare', title: 'David Lopez repenti', image: 'cards/david-repenti.webp', fullCard: true, ratio: 3 / 4 },
-      { id: 'david-repenti-gold', rarity: 'mythique', title: 'Repenti · Gold Edition', image: 'cards/david-repenti-gold.webp', fullCard: true, ratio: 3 / 4 },
-    ],
-  },
-  {
-    id: 'joe-lopez',
-    name: 'Joe Lopez',
-    bio: 'Chef de clan. Il promet toujours de venir seul, mais toute la famille surgit des buissons.',
-    variants: [
-      { id: 'joe-clan', rarity: 'commune', title: 'Chef de clan', image: 'cards/joe-clan.webp', fullCard: true, ratio: 3 / 4 },
-      { id: 'joe-repenti', rarity: 'peu_commune', title: 'Joe Lopez repenti', image: 'cards/joe-repenti.webp', fullCard: true, ratio: 3 / 4 },
-      { id: 'joe-repenti-gold', rarity: 'mythique', title: 'Repenti · Gold Edition', image: 'cards/joe-repenti-gold.webp', fullCard: true, ratio: 3 / 4 },
-      { id: 'joe-cascade', rarity: 'secrete', title: 'L’Élu de la Cascade', image: 'cards/joe-cascade.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'David Lopez', id: 'david-lopez-fureur', rarity: 'commune', title: 'Gitan très très énervé', image: 'cards/david-lopez.webp', fullCard: true },
+      { who: 'David Lopez', id: 'david-bodybuilde', rarity: 'peu_commune', title: 'Gitan bodybuildé', image: 'cards/david-bodybuilde.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'David Lopez', id: 'david-repenti', rarity: 'rare', title: 'David Lopez repenti', image: 'cards/david-repenti.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'David Lopez', id: 'david-repenti-gold', rarity: 'mythique', title: 'Repenti · Gold Edition', image: 'cards/david-repenti-gold.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Joe Lopez', id: 'joe-clan', rarity: 'commune', title: 'Chef de clan', image: 'cards/joe-clan.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Joe Lopez', id: 'joe-repenti', rarity: 'peu_commune', title: 'Joe Lopez repenti', image: 'cards/joe-repenti.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Joe Lopez', id: 'joe-repenti-gold', rarity: 'mythique', title: 'Repenti · Gold Edition', image: 'cards/joe-repenti-gold.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Joe Lopez', id: 'joe-cascade', rarity: 'secrete', title: 'L’Élu de la Cascade', image: 'cards/joe-cascade.webp', fullCard: true, ratio: 3 / 4 },
     ],
   },
   {
@@ -128,20 +123,13 @@ export const CHARACTERS: Character[] = [
     ],
   },
   {
-    id: 'tiou',
-    name: 'Tiou Duvil',
-    bio: 'Reine du live. Plus ça choque, plus les vues grimpent.',
+    id: 'famille-duvil',
+    name: 'Famille Duvil',
+    bio: 'Tiou la reine du live et Lolita la reine des fêtes : plus ça choque, plus les vues grimpent.',
     variants: [
-      { id: 'tiou-live', rarity: 'commune', title: 'Reine du Live', image: 'cards/tiou-live.webp', fullCard: true, ratio: 3 / 4 },
-      { id: 'tiou-ultra', rarity: 'mythique', title: 'Ultra Rare · Limited Edition', image: 'cards/tiou-ultra.webp', fullCard: true, ratio: 3 / 4 },
-    ],
-  },
-  {
-    id: 'lolita',
-    name: 'Lolita Duvil',
-    bio: 'Mariages, niversaires, tout. Son palmier gonflable est légendaire.',
-    variants: [
-      { id: 'lolita', rarity: 'secrete', title: 'Édition Spéciale · Unique', image: 'cards/lolita.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Tiou Duvil', id: 'tiou-live', rarity: 'commune', title: 'Reine du Live', image: 'cards/tiou-live.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Tiou Duvil', id: 'tiou-ultra', rarity: 'mythique', title: 'Ultra Rare · Limited Edition', image: 'cards/tiou-ultra.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Lolita Duvil', id: 'lolita', rarity: 'secrete', title: 'Édition Spéciale · Unique', image: 'cards/lolita.webp', fullCard: true, ratio: 3 / 4 },
     ],
   },
   {
@@ -155,21 +143,14 @@ export const CHARACTERS: Character[] = [
     ],
   },
   {
-    id: 'homme-place',
-    name: 'Homme de la Place',
-    bio: 'Quand il s’approche de la caméra, il est déjà trop tard.',
+    id: 'hommes-terrain',
+    name: 'Les Hommes du Terrain',
+    bio: 'Sur la place ou sur le terrain, quand ils annoncent la couleur, tout le monde recule.',
     variants: [
-      { id: 'place-barbu', rarity: 'epique', title: 'Tu vas repartir mal mon copain', image: 'cards/place-barbu.webp', fullCard: true, ratio: 3 / 4 },
-      { id: 'place-stand', rarity: 'epique', title: 'Peinture, pinceau et euh… pinceau', image: 'cards/place-stand.webp', fullCard: true, ratio: 3 / 4 },
-      { id: 'place-moonwalk', rarity: 'secrete', title: 'Moonwalk sur le Terrain', image: 'cards/place-moonwalk.webp', fullCard: true, ratio: 3 / 4 },
-    ],
-  },
-  {
-    id: 'homme-terrain',
-    name: 'Homme du Terrain',
-    bio: 'Quand il annonce la couleur, tout le terrain recule.',
-    variants: [
-      { id: 'terrain', rarity: 'epique', title: 'J’annonce : faut que ça tombe', image: 'cards/terrain.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Homme de la Place', id: 'place-barbu', rarity: 'epique', title: 'Tu vas repartir mal mon copain', image: 'cards/place-barbu.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Homme de la Place', id: 'place-stand', rarity: 'epique', title: 'Peinture, pinceau et euh… pinceau', image: 'cards/place-stand.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Homme de la Place', id: 'place-moonwalk', rarity: 'secrete', title: 'Moonwalk sur le Terrain', image: 'cards/place-moonwalk.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Homme du Terrain', id: 'terrain', rarity: 'epique', title: 'J’annonce : faut que ça tombe', image: 'cards/terrain.webp', fullCard: true, ratio: 3 / 4 },
     ],
   },
   {
@@ -206,36 +187,22 @@ export const CHARACTERS: Character[] = [
     ],
   },
   {
-    id: 'nikita',
-    name: 'Nikita Smith',
-    bio: 'Voyageuse anglaise. Elle transforme l’aire d’accueil en hôtel cinq étoiles.',
+    id: 'voyageuses',
+    name: 'Voyageuses Anglaises',
+    bio: 'Pack Voyageuse Anglaise : Nikita Smith, Miss Drafts et Caroline transforment le camping en palace.',
     variants: [
-      { id: 'nikita', rarity: 'legendaire', title: 'Pack Voyageuse Anglaise · Ultra Rare', image: 'cards/nikita.webp', fullCard: true, ratio: 3 / 4 },
-    ],
-  },
-  {
-    id: 'miss-drafts',
-    name: 'Miss Drafts',
-    bio: 'Voyageuse anglaise. Elle sert le thé à tout le terrain, même aux chiens.',
-    variants: [
-      { id: 'miss-drafts', rarity: 'legendaire', title: 'Pack Voyageuse Anglaise · Ultra Rare', image: 'cards/miss-drafts.webp', fullCard: true, ratio: 3 / 4 },
-    ],
-  },
-  {
-    id: 'caroline',
-    name: 'Caroline',
-    bio: 'Voyageuse anglaise. Pâtes magiques, chiffon miracle et griffes de léopard.',
-    variants: [
-      { id: 'caroline-new', rarity: 'legendaire', title: 'New Caroline · Ultra Rare', image: 'cards/caroline-new.webp', fullCard: true, ratio: 3 / 4 },
-      { id: 'caroline-leopard', rarity: 'mythique', title: 'Caroline Léopard · Gold', image: 'cards/caroline-leopard.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Nikita Smith', id: 'nikita', rarity: 'legendaire', title: 'Pack Voyageuse Anglaise · Ultra Rare', image: 'cards/nikita.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Miss Drafts', id: 'miss-drafts', rarity: 'legendaire', title: 'Pack Voyageuse Anglaise · Ultra Rare', image: 'cards/miss-drafts.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Caroline', id: 'caroline-new', rarity: 'legendaire', title: 'New Caroline · Ultra Rare', image: 'cards/caroline-new.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Caroline', id: 'caroline-leopard', rarity: 'mythique', title: 'Caroline Léopard · Gold', image: 'cards/caroline-leopard.webp', fullCard: true, ratio: 3 / 4 },
     ],
   },
   {
     id: 'lillie',
-    name: 'Lillie',
+    name: 'Modèle… Seigneur !',
     bio: 'Pack Modèle… Seigneur ! Infirmière de garde, de caravane en caravane.',
     variants: [
-      { id: 'lillie-infirmiere', rarity: 'epique', title: 'Infirmière de garde · Full Art', image: 'cards/lillie-infirmiere.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Lillie', id: 'lillie-infirmiere', rarity: 'epique', title: 'Infirmière de garde · Full Art', image: 'cards/lillie-infirmiere.webp', fullCard: true, ratio: 3 / 4 },
     ],
   },
 ];
@@ -246,7 +213,7 @@ export interface FlatVariant extends Variant {
 }
 
 export const VARIANTS: FlatVariant[] = CHARACTERS.flatMap((c) =>
-  c.variants.map((v) => ({ ...v, characterId: c.id, characterName: c.name })),
+  c.variants.map((v) => ({ ...v, characterId: c.id, characterName: v.who ?? c.name })),
 );
 
 export const VARIANT_BY_ID: Record<string, FlatVariant> = Object.fromEntries(VARIANTS.map((v) => [v.id, v]));

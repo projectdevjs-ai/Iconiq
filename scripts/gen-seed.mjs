@@ -46,6 +46,7 @@ for (const c of CHARACTERS) {
     lines.push(`insert into card_variants values (${q(v.id)}, ${q(c.id)}, ${q(v.rarity)}, ${q(v.title)}, true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;`);
 }
+lines.push('delete from characters c where not exists (select 1 from card_variants v where v.character_id = c.id);');
 lines.push('commit;');
 writeFileSync(new URL('../supabase/seed.sql', import.meta.url), lines.join('\n') + '\n');
 console.log(`seed.sql généré : ${CHARACTERS.length} personnages, ${CHARACTERS.reduce((n, c) => n + c.variants.length, 0)} cartes.`);

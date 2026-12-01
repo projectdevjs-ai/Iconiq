@@ -24,9 +24,9 @@ insert into pack_types(id, name, cost_credits, cost_gems, last_slot_min, active,
 on conflict (id) do update set name = excluded.name, cost_credits = excluded.cost_credits, cost_gems = excluded.cost_gems, last_slot_min = excluded.last_slot_min, active = true, character_ids = excluded.character_ids, ends_at = excluded.ends_at;
 insert into pack_types(id, name, cost_credits, cost_gems, last_slot_min, active, character_ids, ends_at) values ('prestige', 'Pack Prestige', 1200, 110, 'epique', true, null, null)
 on conflict (id) do update set name = excluded.name, cost_credits = excluded.cost_credits, cost_gems = excluded.cost_gems, last_slot_min = excluded.last_slot_min, active = true, character_ids = excluded.character_ids, ends_at = excluded.ends_at;
-insert into pack_types(id, name, cost_credits, cost_gems, last_slot_min, active, character_ids, ends_at) values ('lopez', 'Pack Famille Lopez', 400, 40, 'rare', true, array['david-lopez','joe-lopez']::text[], '2026-12-14T23:00:00Z')
+insert into pack_types(id, name, cost_credits, cost_gems, last_slot_min, active, character_ids, ends_at) values ('lopez', 'Pack Famille Lopez', 400, 40, 'rare', true, array['famille-lopez']::text[], '2026-12-14T23:00:00Z')
 on conflict (id) do update set name = excluded.name, cost_credits = excluded.cost_credits, cost_gems = excluded.cost_gems, last_slot_min = excluded.last_slot_min, active = true, character_ids = excluded.character_ids, ends_at = excluded.ends_at;
-insert into pack_types(id, name, cost_credits, cost_gems, last_slot_min, active, character_ids, ends_at) values ('voyageuse', 'Pack Voyageuse Anglaise', 2500, 200, 'legendaire', true, array['nikita','miss-drafts','caroline']::text[], '2026-12-31T23:00:00Z')
+insert into pack_types(id, name, cost_credits, cost_gems, last_slot_min, active, character_ids, ends_at) values ('voyageuse', 'Pack Voyageuse Anglaise', 2500, 200, 'legendaire', true, array['voyageuses']::text[], '2026-12-31T23:00:00Z')
 on conflict (id) do update set name = excluded.name, cost_credits = excluded.cost_credits, cost_gems = excluded.cost_gems, last_slot_min = excluded.last_slot_min, active = true, character_ids = excluded.character_ids, ends_at = excluded.ends_at;
 delete from quests; delete from achievements; delete from wheel_prizes;
 insert into quests values ('daily', 'daily', 1, 0, 50);
@@ -76,23 +76,22 @@ insert into card_variants values ('cliffouman-racli', 'cliffouman', 'legendaire'
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
 insert into card_variants values ('cliffouman-gold', 'cliffouman', 'mythique', 'Le Number One · Gold Edition', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into characters values ('david-lopez', 'David Lopez', 'Gitan très très énervé. Constamment, tout le temps. Ne le cherchez jamais.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
-insert into card_variants values ('david-lopez-fureur', 'david-lopez', 'commune', 'Gitan très très énervé', true)
+insert into characters values ('famille-lopez', 'Famille Lopez', 'Le clan Lopez au complet : David le très énervé, Joe le chef de clan. Ils promettent de venir seuls, toute la famille surgit des buissons.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
+insert into card_variants values ('david-lopez-fureur', 'famille-lopez', 'commune', 'Gitan très très énervé', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into card_variants values ('david-bodybuilde', 'david-lopez', 'peu_commune', 'Gitan bodybuildé', true)
+insert into card_variants values ('david-bodybuilde', 'famille-lopez', 'peu_commune', 'Gitan bodybuildé', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into card_variants values ('david-repenti', 'david-lopez', 'rare', 'David Lopez repenti', true)
+insert into card_variants values ('david-repenti', 'famille-lopez', 'rare', 'David Lopez repenti', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into card_variants values ('david-repenti-gold', 'david-lopez', 'mythique', 'Repenti · Gold Edition', true)
+insert into card_variants values ('david-repenti-gold', 'famille-lopez', 'mythique', 'Repenti · Gold Edition', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into characters values ('joe-lopez', 'Joe Lopez', 'Chef de clan. Il promet toujours de venir seul, mais toute la famille surgit des buissons.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
-insert into card_variants values ('joe-clan', 'joe-lopez', 'commune', 'Chef de clan', true)
+insert into card_variants values ('joe-clan', 'famille-lopez', 'commune', 'Chef de clan', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into card_variants values ('joe-repenti', 'joe-lopez', 'peu_commune', 'Joe Lopez repenti', true)
+insert into card_variants values ('joe-repenti', 'famille-lopez', 'peu_commune', 'Joe Lopez repenti', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into card_variants values ('joe-repenti-gold', 'joe-lopez', 'mythique', 'Repenti · Gold Edition', true)
+insert into card_variants values ('joe-repenti-gold', 'famille-lopez', 'mythique', 'Repenti · Gold Edition', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into card_variants values ('joe-cascade', 'joe-lopez', 'secrete', 'L’Élu de la Cascade', true)
+insert into card_variants values ('joe-cascade', 'famille-lopez', 'secrete', 'L’Élu de la Cascade', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
 insert into characters values ('kendji', 'Kendji Girac', 'Du campement aux Zéniths, puis les gros titres. La guitare reste accrochée.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
 insert into card_variants values ('kendji-depression', 'kendji', 'commune', 'Mode Dépression', true)
@@ -139,13 +138,12 @@ insert into card_variants values ('aonji-vapeur', 'aonji', 'rare', 'Édition Vap
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
 insert into card_variants values ('aonji-gold', 'aonji', 'legendaire', 'Gold Edition', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into characters values ('tiou', 'Tiou Duvil', 'Reine du live. Plus ça choque, plus les vues grimpent.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
-insert into card_variants values ('tiou-live', 'tiou', 'commune', 'Reine du Live', true)
+insert into characters values ('famille-duvil', 'Famille Duvil', 'Tiou la reine du live et Lolita la reine des fêtes : plus ça choque, plus les vues grimpent.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
+insert into card_variants values ('tiou-live', 'famille-duvil', 'commune', 'Reine du Live', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into card_variants values ('tiou-ultra', 'tiou', 'mythique', 'Ultra Rare · Limited Edition', true)
+insert into card_variants values ('tiou-ultra', 'famille-duvil', 'mythique', 'Ultra Rare · Limited Edition', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into characters values ('lolita', 'Lolita Duvil', 'Mariages, niversaires, tout. Son palmier gonflable est légendaire.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
-insert into card_variants values ('lolita', 'lolita', 'secrete', 'Édition Spéciale · Unique', true)
+insert into card_variants values ('lolita', 'famille-duvil', 'secrete', 'Édition Spéciale · Unique', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
 insert into characters values ('louis', 'Louis Gouyon de Matignon', 'Parle mieux voyageur que les voyageurs eux-mêmes.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
 insert into card_variants values ('louis-voyageur', 'louis', 'legendaire', 'Parle Mieux Voyageur', true)
@@ -154,15 +152,14 @@ insert into card_variants values ('louis-chapiteau', 'louis', 'legendaire', 'Bé
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
 insert into card_variants values ('louis-familles', 'louis', 'mythique', 'Dédicace aux Familles', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into characters values ('homme-place', 'Homme de la Place', 'Quand il s’approche de la caméra, il est déjà trop tard.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
-insert into card_variants values ('place-barbu', 'homme-place', 'epique', 'Tu vas repartir mal mon copain', true)
+insert into characters values ('hommes-terrain', 'Les Hommes du Terrain', 'Sur la place ou sur le terrain, quand ils annoncent la couleur, tout le monde recule.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
+insert into card_variants values ('place-barbu', 'hommes-terrain', 'epique', 'Tu vas repartir mal mon copain', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into card_variants values ('place-stand', 'homme-place', 'epique', 'Peinture, pinceau et euh… pinceau', true)
+insert into card_variants values ('place-stand', 'hommes-terrain', 'epique', 'Peinture, pinceau et euh… pinceau', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into card_variants values ('place-moonwalk', 'homme-place', 'secrete', 'Moonwalk sur le Terrain', true)
+insert into card_variants values ('place-moonwalk', 'hommes-terrain', 'secrete', 'Moonwalk sur le Terrain', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into characters values ('homme-terrain', 'Homme du Terrain', 'Quand il annonce la couleur, tout le terrain recule.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
-insert into card_variants values ('terrain', 'homme-terrain', 'epique', 'J’annonce : faut que ça tombe', true)
+insert into card_variants values ('terrain', 'hommes-terrain', 'epique', 'J’annonce : faut que ça tombe', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
 insert into characters values ('mayer', '100% Mayer', 'Short à palmiers, salon cuir beige : 100% authentique.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
 insert into card_variants values ('mayer', 'mayer', 'secrete', 'Édition Spéciale · Unique', true)
@@ -178,18 +175,17 @@ on conflict (id) do update set character_id = excluded.character_id, rarity = ex
 insert into characters values ('mouchoir', 'Le Mouchoir', 'Carte Objet · Tradition. Impossible de tricher avec la tradition.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
 insert into card_variants values ('mouchoir', 'mouchoir', 'epique', 'Carte Objet · Tradition', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into characters values ('nikita', 'Nikita Smith', 'Voyageuse anglaise. Elle transforme l’aire d’accueil en hôtel cinq étoiles.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
-insert into card_variants values ('nikita', 'nikita', 'legendaire', 'Pack Voyageuse Anglaise · Ultra Rare', true)
+insert into characters values ('voyageuses', 'Voyageuses Anglaises', 'Pack Voyageuse Anglaise : Nikita Smith, Miss Drafts et Caroline transforment le camping en palace.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
+insert into card_variants values ('nikita', 'voyageuses', 'legendaire', 'Pack Voyageuse Anglaise · Ultra Rare', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into characters values ('miss-drafts', 'Miss Drafts', 'Voyageuse anglaise. Elle sert le thé à tout le terrain, même aux chiens.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
-insert into card_variants values ('miss-drafts', 'miss-drafts', 'legendaire', 'Pack Voyageuse Anglaise · Ultra Rare', true)
+insert into card_variants values ('miss-drafts', 'voyageuses', 'legendaire', 'Pack Voyageuse Anglaise · Ultra Rare', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into characters values ('caroline', 'Caroline', 'Voyageuse anglaise. Pâtes magiques, chiffon miracle et griffes de léopard.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
-insert into card_variants values ('caroline-new', 'caroline', 'legendaire', 'New Caroline · Ultra Rare', true)
+insert into card_variants values ('caroline-new', 'voyageuses', 'legendaire', 'New Caroline · Ultra Rare', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into card_variants values ('caroline-leopard', 'caroline', 'mythique', 'Caroline Léopard · Gold', true)
+insert into card_variants values ('caroline-leopard', 'voyageuses', 'mythique', 'Caroline Léopard · Gold', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
-insert into characters values ('lillie', 'Lillie', 'Pack Modèle… Seigneur ! Infirmière de garde, de caravane en caravane.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
+insert into characters values ('lillie', 'Modèle… Seigneur !', 'Pack Modèle… Seigneur ! Infirmière de garde, de caravane en caravane.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
 insert into card_variants values ('lillie-infirmiere', 'lillie', 'epique', 'Infirmière de garde · Full Art', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+delete from characters c where not exists (select 1 from card_variants v where v.character_id = c.id);
 commit;
