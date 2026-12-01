@@ -668,3 +668,23 @@ body.reduce .aurora, body.reduce .grain { display: none; }
 .update-item { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid var(--stroke); font-size: 14px; line-height: 1.4; }
 .update-ico { font-size: 22px; line-height: 1; flex: none; }
 .update-ok { height: 56px; font-size: 17px; }
+
+/* ── Filtres compacts (plus de défilement horizontal) ── */
+.filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.fsel { display: grid; gap: 4px; min-width: 0; }
+.fsel span { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.fsel select { width: 100%; min-width: 0; height: 40px; padding: 0 8px; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid var(--stroke-2); color: var(--text); font: 600 13px var(--font); }
+.chips { touch-action: pan-x; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+
+/* ── Performance : effets lourds coupés ─────────── */
+.aurora { animation: none; filter: none; inset: 0; }
+.grain { display: none; }
+.glass { backdrop-filter: none; -webkit-backdrop-filter: none; background: linear-gradient(160deg, rgba(255,255,255,.075), rgba(255,255,255,.025)); }
+.grid .tcg-sparkle, .album-row .tcg-sparkle, .versions .tcg-sparkle, .summary-grid .tcg-sparkle { animation: none !important; }
+.grid .tcg-art, .album-row .tcg-art, .versions .tcg-art { animation: none !important; }
+.grid .tcg[data-rank='6'] .tcg-shine, .album-row .tcg[data-rank='6'] .tcg-shine { animation: none !important; }
+.tcg-mystery b { animation: none; }
+.grid .tcg, .album-row .tcg { will-change: auto; transition: none; }
+.grid-item { contain: layout paint; }
+.grid-item { animation: item-in .35s var(--ease) both; }
+@keyframes item-in { from { opacity: 0; transform: translateY(12px); } }

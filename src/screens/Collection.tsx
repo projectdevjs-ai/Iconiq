@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { useMemo, useState } from 'react';
 import { RARITIES, RARITY, type RarityId } from '../config/game';
 import { CHARACTERS, VARIANTS, VARIANT_BY_ID, isMysteryRarity } from '../data/catalog';
@@ -102,30 +101,33 @@ export function Collection() {
       {view === 'album' ? <Album onOpen={(id) => go('collection', id)} claim={claim} /> : <>
       <input className="field" placeholder="🔎 Rechercher un personnage…" value={q} onChange={(e) => setQ(e.target.value)} style={{ marginBottom: 12, height: 44 }} />
 
-      <div className="chips">
-        {(Object.keys(SORTS) as Sort[]).map((k) => (
-          <button key={k} className={`chip ${sort === k ? 'on' : ''}`} onClick={() => { sfx.tap(); setSort(k); }}>↕ {SORTS[k]}</button>
-        ))}
+      <div className="filters">
+        <label className="fsel">
+          <span>Deck</span>
+          <select value={char ?? ''} onChange={(e) => { sfx.tap(); setChar(e.target.value || null); }}>
+            <option value="">Tous les decks</option>
+            {CHARACTERS.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+          </select>
+        </label>
+        <label className="fsel">
+          <span>Rareté</span>
+          <select value={rarity ?? ''} onChange={(e) => { sfx.tap(); setRarity((e.target.value || null) as RarityId | null); }}>
+            <option value="">Toutes</option>
+            {RARITIES.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}
+          </select>
+        </label>
+        <label className="fsel">
+          <span>Trier</span>
+          <select value={sort} onChange={(e) => { sfx.tap(); setSort(e.target.value as Sort); }}>
+            {(Object.keys(SORTS) as Sort[]).map((k) => <option key={k} value={k}>{SORTS[k]}</option>)}
+          </select>
+        </label>
       </div>
-      <div className="chips">
+      <div className="seg" style={{ marginBottom: 12 }}>
         {(['all', 'owned', 'missing', 'dupes'] as Own[]).map((o) => (
-          <button key={o} className={`chip ${own === o ? 'on' : ''}`} onClick={() => { sfx.tap(); setOwn(o); }}>
-            {{ all: 'Toutes', owned: 'Possédées', missing: 'Manquantes', dupes: 'Doubles' }[o]}
+          <button key={o} className={own === o ? 'on' : ''} onClick={() => { sfx.tap(); setOwn(o); }}>
+            {{ all: 'Toutes', owned: 'À moi', missing: 'Manquantes', dupes: 'Doubles' }[o]}
           </button>
-        ))}
-      </div>
-      <div className="chips">
-        <button className={`chip ${!rarity ? 'on' : ''}`} onClick={() => setRarity(null)}>Toutes raretés</button>
-        {RARITIES.map((r) => (
-          <button key={r.id} className={`chip ${rarity === r.id ? 'on' : ''}`} style={{ '--c': r.color } as React.CSSProperties} onClick={() => { sfx.tap(); setRarity(rarity === r.id ? null : r.id); }}>
-            {r.label}
-          </button>
-        ))}
-      </div>
-      <div className="chips">
-        <button className={`chip ${!char ? 'on' : ''}`} onClick={() => setChar(null)}>Tous</button>
-        {CHARACTERS.map((c) => (
-          <button key={c.id} className={`chip ${char === c.id ? 'on' : ''}`} onClick={() => { sfx.tap(); setChar(char === c.id ? null : c.id); }}>{c.name}</button>
         ))}
       </div>
 
@@ -136,15 +138,15 @@ export function Collection() {
           {list.map((v, i) => {
             const n = counts.get(v.id) ?? 0;
             return (
-              <motion.div key={v.id} className="grid-item" initial={{ opacity: 0, y: 16, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ delay: Math.min(i, 20) * 0.02 }}>
+              <div key={v.id} className="grid-item" style={{ animationDelay: `${Math.min(i, 16) * 25}ms` }}>
                 {n ? (
-                  <Card variantId={v.id} serial={serialOf.get(v.id)} count={n} onClick={() => { sfx.tap(); go('collection', v.id); }} />
+                  <Card variantId={v.id} serial={serialOf.get(v.id)} count={n} interactive={false} onClick={() => { sfx.tap(); go('collection', v.id); }} />
                 ) : (
                   <button className="locked-card" style={{ width: '100%', borderColor: RARITY[v.rarity].color + '66' }} onClick={() => { sfx.tap(); go('collection', v.id); }}>
                     <span><b>?</b>{isMysteryRarity(v.rarity) ? '???' : v.characterName}<br /><span style={{ color: RARITY[v.rarity].color }}>{RARITY[v.rarity].label}</span></span>
                   </button>
                 )}
-              </motion.div>
+              </div>
             );
           })}
         </div>
