@@ -1461,5 +1461,16 @@ on conflict (id) do update set character_id = excluded.character_id, rarity = ex
 insert into characters values ('lillie', 'Modèle… Seigneur !', 'Pack Modèle… Seigneur ! Infirmière de garde, de caravane en caravane.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
 insert into card_variants values ('lillie-infirmiere', 'lillie', 'epique', 'Infirmière de garde · Full Art', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into characters values ('transylvanie', 'Transylvanie', 'Le deck Transylvanie : Sanjana, Patrice et toute la bande.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
+insert into card_variants values ('sanjana-selfie', 'transylvanie', 'commune', 'Reine du Selfie', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into card_variants values ('sanjana-soleil', 'transylvanie', 'rare', 'Soleil du Sud', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into card_variants values ('sanjana-soiree', 'transylvanie', 'legendaire', 'Étoile de la Soirée · Ultra Rare', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into card_variants values ('patrice-calme', 'transylvanie', 'commune', 'Le Regard Calme', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into card_variants values ('patrice-nuit', 'transylvanie', 'rare', 'Le Gentleman de la Nuit', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
 delete from characters c where not exists (select 1 from card_variants v where v.character_id = c.id);
 commit;

@@ -1,6 +1,15 @@
 /** Notes de mise à jour : l'écran « Mise à jour » s'affiche une fois par version, jusqu'à ce que le joueur appuie sur OK. */
-export const APP_VERSION = '1.5';
+export const APP_VERSION = '1.6';
 export const CHANGELOG: { version: string; title: string; items: { icon: string; text: string }[] }[] = [
+  {
+    version: '1.6',
+    title: 'Nouveau deck : Transylvanie',
+    items: [
+      { icon: '🦇', text: 'Nouveau deck Transylvanie : Sanjana (3 cartes) et Patrice (2 cartes)' },
+      { icon: '📖', text: 'Album et collection mieux rangés : les cartes tiennent dans l’écran' },
+      { icon: '⚡', text: 'Application plus fluide' },
+    ],
+  },
   {
     version: '1.5',
     title: 'Les Voyageuses Anglaises débarquent',

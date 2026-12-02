@@ -205,6 +205,18 @@ export const CHARACTERS: Character[] = [
       { who: 'Lillie', id: 'lillie-infirmiere', rarity: 'epique', title: 'Infirmière de garde · Full Art', image: 'cards/lillie-infirmiere.webp', fullCard: true, ratio: 3 / 4 },
     ],
   },
+  {
+    id: 'transylvanie',
+    name: 'Transylvanie',
+    bio: 'Le deck Transylvanie : Sanjana, Patrice et toute la bande.',
+    variants: [
+      { who: 'Sanjana', id: 'sanjana-selfie', rarity: 'commune', title: 'Reine du Selfie', image: 'cards/sanjana-selfie.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Sanjana', id: 'sanjana-soleil', rarity: 'rare', title: 'Soleil du Sud', image: 'cards/sanjana-soleil.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Sanjana', id: 'sanjana-soiree', rarity: 'legendaire', title: 'Étoile de la Soirée · Ultra Rare', image: 'cards/sanjana-soiree.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Patrice', id: 'patrice-calme', rarity: 'commune', title: 'Le Regard Calme', image: 'cards/patrice-calme.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Patrice', id: 'patrice-nuit', rarity: 'rare', title: 'Le Gentleman de la Nuit', image: 'cards/patrice-nuit.webp', fullCard: true, ratio: 3 / 4 },
+    ],
+  },
 ];
 
 export interface FlatVariant extends Variant {
