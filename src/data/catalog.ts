@@ -217,6 +217,17 @@ export const CHARACTERS: Character[] = [
       { who: 'Patrice', id: 'patrice-nuit', rarity: 'rare', title: 'Le Gentleman de la Nuit', image: 'cards/patrice-nuit.webp', fullCard: true, ratio: 3 / 4 },
     ],
   },
+  {
+    id: 'steeve',
+    name: 'Steeve Michelet',
+    bio: 'Influenceur soupirant de type Fée. Il n’a rien à dire, mais il le dit en live.',
+    variants: [
+      { id: 'steeve-soupir', rarity: 'epique', title: 'Steeve Soupir · Spéciale', image: 'cards/steeve-soupir.webp', fullCard: true, ratio: 3 / 4 },
+      { id: 'steeve-survolte', rarity: 'epique', title: 'Steeve Survolté · Spéciale', image: 'cards/steeve-survolte.webp', fullCard: true, ratio: 3 / 4 },
+      { id: 'steeve-retro', rarity: 'epique', title: 'Steeve Rétro · Spéciale', image: 'cards/steeve-retro.webp', fullCard: true, ratio: 3 / 4 },
+      { id: 'steeve-amour', rarity: 'mythique', title: 'Steeve & son Amour · Full Art Spéciale', image: 'cards/steeve-amour.webp', fullCard: true, ratio: 3 / 4 },
+    ],
+  },
 ];
 
 export interface FlatVariant extends Variant {

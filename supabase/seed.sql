@@ -198,5 +198,14 @@ insert into card_variants values ('patrice-calme', 'transylvanie', 'commune', 'L
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
 insert into card_variants values ('patrice-nuit', 'transylvanie', 'rare', 'Le Gentleman de la Nuit', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into characters values ('steeve', 'Steeve Michelet', 'Influenceur soupirant de type Fée. Il n’a rien à dire, mais il le dit en live.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
+insert into card_variants values ('steeve-soupir', 'steeve', 'epique', 'Steeve Soupir · Spéciale', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into card_variants values ('steeve-survolte', 'steeve', 'epique', 'Steeve Survolté · Spéciale', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into card_variants values ('steeve-retro', 'steeve', 'epique', 'Steeve Rétro · Spéciale', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into card_variants values ('steeve-amour', 'steeve', 'mythique', 'Steeve & son Amour · Full Art Spéciale', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
 delete from characters c where not exists (select 1 from card_variants v where v.character_id = c.id);
 commit;

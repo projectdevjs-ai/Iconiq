@@ -1,6 +1,14 @@
 /** Notes de mise à jour : l'écran « Mise à jour » s'affiche une fois par version, jusqu'à ce que le joueur appuie sur OK. */
-export const APP_VERSION = '1.6';
+export const APP_VERSION = '1.7';
 export const CHANGELOG: { version: string; title: string; items: { icon: string; text: string }[] }[] = [
+  {
+    version: '1.7',
+    title: 'Nouveau deck : Steeve Michelet',
+    items: [
+      { icon: '🧚', text: 'Nouveau deck Steeve Michelet : Soupir, Survolté, Rétro (Épiques) et Steeve & son Amour (Mythique)' },
+      { icon: '🦇', text: 'Rappel : le deck Transylvanie (Sanjana et Patrice) est aussi arrivé' },
+    ],
+  },
   {
     version: '1.6',
     title: 'Nouveau deck : Transylvanie',
