@@ -207,5 +207,12 @@ insert into card_variants values ('steeve-retro', 'steeve', 'epique', 'Steeve R�
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
 insert into card_variants values ('steeve-amour', 'steeve', 'mythique', 'Steeve & son Amour · Full Art Spéciale', true)
 on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into characters values ('team-arc-en-ciel', 'Team Arc-en-ciel', 'Adahi voyage partout avec sa fierté dans le sac. De la France au Cap, la fierté voyage en équipe.') on conflict (id) do update set name = excluded.name, bio = excluded.bio;
+insert into card_variants values ('adahi-fierte', 'team-arc-en-ciel', 'epique', 'Adahi Fierté · Spéciale', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into card_variants values ('adahi-voyageur', 'team-arc-en-ciel', 'epique', 'Adahi Voyageur · Spéciale', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
+insert into card_variants values ('adahi-team', 'team-arc-en-ciel', 'secrete', 'Ultime · Très Rare', true)
+on conflict (id) do update set character_id = excluded.character_id, rarity = excluded.rarity, title = excluded.title, active = true;
 delete from characters c where not exists (select 1 from card_variants v where v.character_id = c.id);
 commit;

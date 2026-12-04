@@ -228,6 +228,16 @@ export const CHARACTERS: Character[] = [
       { id: 'steeve-amour', rarity: 'mythique', title: 'Steeve & son Amour · Full Art Spéciale', image: 'cards/steeve-amour.webp', fullCard: true, ratio: 3 / 4 },
     ],
   },
+  {
+    id: 'team-arc-en-ciel',
+    name: 'Team Arc-en-ciel',
+    bio: 'Adahi voyage partout avec sa fierté dans le sac. De la France au Cap, la fierté voyage en équipe.',
+    variants: [
+      { who: 'Adahi', id: 'adahi-fierte', rarity: 'epique', title: 'Adahi Fierté · Spéciale', image: 'cards/adahi-fierte.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Adahi', id: 'adahi-voyageur', rarity: 'epique', title: 'Adahi Voyageur · Spéciale', image: 'cards/adahi-voyageur.webp', fullCard: true, ratio: 3 / 4 },
+      { who: 'Adahi & la Team Arc-en-ciel', id: 'adahi-team', rarity: 'secrete', title: 'Ultime · Très Rare', image: 'cards/adahi-team.webp', fullCard: true, ratio: 3 / 4 },
+    ],
+  },
 ];
 
 export interface FlatVariant extends Variant {

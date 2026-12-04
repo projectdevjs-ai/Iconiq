@@ -1,6 +1,14 @@
 /** Notes de mise à jour : l'écran « Mise à jour » s'affiche une fois par version, jusqu'à ce que le joueur appuie sur OK. */
-export const APP_VERSION = '1.7';
+export const APP_VERSION = '1.8';
 export const CHANGELOG: { version: string; title: string; items: { icon: string; text: string }[] }[] = [
+  {
+    version: '1.8',
+    title: 'Nouveau deck : Team Arc-en-ciel',
+    items: [
+      { icon: '🌈', text: 'Nouveau deck Team Arc-en-ciel : Adahi Fierté et Adahi Voyageur (Épiques)' },
+      { icon: '🏆', text: 'Adahi & la Team Arc-en-ciel : nouvelle carte Secrète ultra rare' },
+    ],
+  },
   {
     version: '1.7',
     title: 'Nouveau deck : Steeve Michelet',
